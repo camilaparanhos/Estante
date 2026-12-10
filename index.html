@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estante — Biblioteca pessoal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section id="tela-login" class="login">
+    <div class="login-capa">
+      <h1>Estante</h1>
+      <p>Cadastre seus livros e registre o que achou de cada um.</p>
+    </div>
+    <form id="form-login" class="login-form" novalidate>
+      <h2 id="login-titulo">Entrar</h2>
+      <label for="login-email">E-mail</label>
+      <input id="login-email" type="email" autocomplete="email" required>
+      <label for="login-senha">Senha</label>
+      <input id="login-senha" type="password" autocomplete="current-password" minlength="6" required>
+      <p id="login-erro" class="erro" role="alert" hidden></p>
+      <button type="submit" class="botao botao-principal" id="login-enviar">Entrar</button>
+      <button type="button" class="botao-texto" id="login-alternar">Ainda não tenho conta</button>
+    </form>
+  </section>
+
+  <div id="tela-app" hidden>
+    <header class="topo">
+      <h1>Estante</h1>
+      <div class="topo-usuario">
+        <span id="usuario-email"></span>
+        <button type="button" class="botao botao-secundario" id="botao-sair">Sair</button>
+      </div>
+    </header>
+
+    <main class="conteudo">
+      <section class="barra">
+        <div class="campo-busca">
+          <label for="filtro-busca">Pesquisar</label>
+          <input id="filtro-busca" type="search" placeholder="Título ou autor">
+        </div>
+        <div class="campo-busca">
+          <label for="filtro-categoria">Categoria</label>
+          <select id="filtro-categoria"></select>
+        </div>
+        <button type="button" class="botao botao-principal" id="botao-novo">Novo livro</button>
+      </section>
+
+      <p id="status" class="status" role="status"></p>
+      <section id="lista" class="prateleira" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <dialog id="dialogo-livro">
+    <form id="form-livro" method="dialog" novalidate>
+      <h2 id="livro-titulo-dialogo">Novo livro</h2>
+      <input type="hidden" id="livro-id">
+      <label for="livro-titulo">Título</label>
+      <input id="livro-titulo" type="text" maxlength="150" required>
+      <label for="livro-autor">Autor</label>
+      <input id="livro-autor" type="text" maxlength="120" required>
+      <div class="duas-colunas">
+        <div>
+          <label for="livro-categoria">Categoria</label>
+          <select id="livro-categoria" required></select>
+        </div>
+        <div>
+          <label for="livro-ano">Ano</label>
+          <input id="livro-ano" type="number" min="1000" max="2100">
+        </div>
+      </div>
+      <p id="livro-erro" class="erro" role="alert" hidden></p>
+      <div class="acoes">
+        <button type="button" class="botao botao-secundario" id="livro-cancelar">Cancelar</button>
+        <button type="submit" class="botao botao-principal">Salvar livro</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dialogo-avaliacao">
+    <div class="avaliacao-cabecalho">
+      <h2 id="avaliacao-titulo"></h2>
+      <button type="button" class="botao-texto" id="avaliacao-fechar">Fechar</button>
+    </div>
+    <form id="form-avaliacao" novalidate>
+      <label for="avaliacao-nota">Sua nota</label>
+      <select id="avaliacao-nota" required>
+        <option value="5">5 — Excelente</option>
+        <option value="4">4 — Muito bom</option>
+        <option value="3">3 — Bom</option>
+        <option value="2">2 — Fraco</option>
+        <option value="1">1 — Ruim</option>
+      </select>
+      <label for="avaliacao-comentario">Comentário</label>
+      <textarea id="avaliacao-comentario" rows="3" maxlength="500"></textarea>
+      <p id="avaliacao-erro" class="erro" role="alert" hidden></p>
+      <button type="submit" class="botao botao-principal">Publicar avaliação</button>
+    </form>
+    <ul id="avaliacao-lista" class="avaliacoes"></ul>
+  </dialog>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/avaliacoes.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
